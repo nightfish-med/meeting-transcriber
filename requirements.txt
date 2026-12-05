@@ -1,0 +1,8 @@
+# Qwen's upstream package currently fixes Transformers and Accelerate versions.
+torch>=2.5,<3
+transformers==4.57.6
+accelerate==1.12.0
+qwen-asr==0.0.6
+numpy>=1.26,<3
+soundfile>=0.12,<1
+opencc-python-reimplemented>=0.1.7,<1

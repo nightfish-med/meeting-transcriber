@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <title>中英錄音轉文字</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">中英錄音轉文字</a><span class="muted">未實測版本</span><button id="history-toggle" class="icon" title="以前的錄音" aria-label="以前的錄音">◷</button></header>
+  <div id="notice" role="status" class="hidden"></div>
+  <div id="workspace">
+    <section id="home" class="home-panel">
+      <div class="seg" aria-label="處理方式"><button class="seg-btn on" data-mode="triple">三版對照<small>Whisper・聯發科・阿里</small></button><button class="seg-btn" data-mode="single">單版轉錄<small>Whisper</small></button></div>
+      <p class="say">匯入錄好的音檔，中英文保留原語言；原稿另外留存。</p>
+      <label id="drop" class="drop"><input id="audio-file" type="file" accept="audio/*,video/mp4,video/webm"><span class="drop-icon">＋</span><strong id="file-name">選擇或拖入錄音檔</strong><small>WAV、MP3、M4A、MP4 等，單檔上限 2 GB</small></label>
+      <label class="field"><span class="k">辨識語言</span><select id="language"><option value="auto">自動辨識（可含中英文）</option><option value="zh">主要是中文</option><option value="en">主要是英文</option></select></label>
+      <label class="field"><span class="k">校正方式</span><select id="correction"><option value="manual">先產生 Claude 整理包</option><option value="claude">Claude 自動融合校正</option></select></label>
+      <div id="cloud-settings" class="hidden"><label class="field"><span class="k">Claude 模型</span><select id="claude-model"><option value="sonnet">Sonnet</option><option value="haiku">Haiku</option><option value="opus">Opus</option></select></label><label class="consent"><input id="consent" type="checkbox">我同意把辨識稿與名詞參考送給我登入的 Claude。</label><p class="footnote">自動校正需要先安裝 Claude Code 並用自己的訂閱帳號登入；不傳音檔。</p></div>
+      <details><summary>名詞參考與裝置設定</summary><label class="stack">名詞或背景（選填）<textarea id="terms" rows="4" placeholder="專有名詞、英文拼法、已知的講者稱呼"></textarea></label><label class="field"><span class="k">運算裝置</span><select id="device"><option value="auto">自動（Mac：Whisper／Breeze 用 MPS；Qwen 用 CPU）</option><option value="cpu">CPU</option><option value="mps">Mac MPS（未實測）</option><option value="cuda">NVIDIA CUDA</option></select></label><p class="footnote">首次處理會下載所選模型，請保持連網。之後辨識在本機執行。</p></details>
+      <div class="spacer"></div><progress id="upload-progress" class="hidden" max="100" value="0"></progress><button id="start" class="home-rec">開始轉錄</button><p id="environment" class="footnote"></p>
+    </section>
+    <aside id="history"><div class="section-title"><h2>以前的錄音</h2><button id="refresh" class="text-button">重新整理</button></div><div id="recent-list"><p class="empty">還沒有錄音。</p></div></aside>
+    <section id="session" class="hidden">
+      <div class="session-head"><button id="back" class="text-button">‹ 回首頁</button><h1 id="session-title"></h1><span id="session-state" class="muted"></span></div>
+      <div id="progress-list" aria-live="polite"></div><p id="job-error" class="error hidden"></p>
+      <div class="actions"><button id="pause">暫停</button><button id="retry">接著處理</button><button id="run-claude">用 Claude 校正</button><button id="folder">開啟資料夾</button><a id="package-download" class="button">Claude 整理包</a><a id="bundle-download" class="button">下載全部文字</a><button id="import-corrected">匯入校正稿</button><input id="corrected-file" class="hidden" type="file" accept=".md,.txt,text/plain,text/markdown"></div>
+      <audio id="player" controls preload="metadata"></audio>
+      <nav id="tabs" aria-label="稿件版本"></nav>
+      <div class="transcript-tools"><span id="view-label" class="muted"></span><button id="copy" class="text-button">複製</button><button id="edit" class="text-button">改字</button><button id="save" class="text-button hidden">儲存校訂稿</button><button id="cancel-edit" class="text-button hidden">取消</button><a id="download" class="text-button">下載這份</a></div>
+      <div id="transcript"></div><textarea id="editor" class="hidden" spellcheck="false" aria-label="校訂稿編輯"></textarea>
+    </section>
+  </div>
+  <dialog id="claude-dialog"><form method="dialog"><h2>用 Claude 融合校正</h2><p>會送出這場已有的辨識稿與名詞參考，音檔留在本機。使用你自己的 Claude Code 訂閱登入；請先確認已登入。</p><label>模型 <select id="dialog-model"><option value="sonnet">Sonnet</option><option value="haiku">Haiku</option><option value="opus">Opus</option></select></label><div class="dialog-actions"><button value="cancel">取消</button><button id="confirm-claude" value="confirm" class="primary">同意送出文字並校正</button></div></form></dialog>
+</body>
+</html>

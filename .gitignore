@@ -1,0 +1,27 @@
+# Local user content, credentials, caches and generated results must stay local.
+data/
+output/
+recordings/
+models/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.flac
+*.ogg
+*.caf
+*.aac
+*.webm
+.env
+.env.*
+config.json
+.claude/
+.codex/
+.DS_Store
+Thumbs.db
+*.zip

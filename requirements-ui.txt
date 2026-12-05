@@ -1,0 +1,2 @@
+# The local interface uses only Python's standard library.
+# Install requirements.txt for transcription model adapters.

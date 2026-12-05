@@ -1,0 +1,8 @@
+{
+  "models": ["whisper", "breeze", "qwen"],
+  "language": "auto",
+  "device": "auto",
+  "correction": "manual",
+  "claude_model": "sonnet",
+  "terms": ""
+}
